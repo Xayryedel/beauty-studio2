@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Студия красоты Аурики Лазаревой в Воронеже</title>
+  <meta name="description" content="Окрашивание, тотал блонд и стрижки в студии Аурики Лазаревой. Ленинский проспект, 156, кабинет 513. Запись 24/7." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-warm: #fcfbf9;
+      --bg-pudra: #f2ede8;
+      --text-main: #2b2826;
+      --text-muted: #6b6560;
+      --accent: #265a47;
+      --accent-hover: #1c4234;
+      --gold: #b89a6a;
+      --border: #e3ddd5;
+      --font-title: 'Cormorant Garamond', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--text-main);
+      background-color: var(--bg-warm);
+      line-height: 1.65;
+      padding-bottom: 80px; 
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: inherit; border: none; }
+
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 90px 0; }
+    
+    .section-title {
+      font-family: var(--font-title);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 16px;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 56px;
+      font-size: 16px;
+      font-weight: 300;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 32px;
+      background-color: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: background-color 0.3s ease;
+      border-radius: 4px; 
+    }
+    .btn:hover { background-color: var(--accent-hover); }
+    
+    .btn-text {
+      background: none;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--text-main);
+      padding: 0 0 2px 0;
+      border-radius: 0;
+    }
+    .btn-text:hover { color: var(--accent); border-color: var(--accent); }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 85vh;
+      background-color: var(--bg-pudra);
+      overflow: hidden;
+    }
+    
+    /* 3D-анимация на фоне */
+    .hero-3d-bg {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .shape-3d {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(184,154,106,0.15), rgba(38,90,71,0.1));
+      box-shadow: inset 0 0 40px rgba(255,255,255,0.3);
+      animation: float3d 12s infinite ease-in-out alternate;
+    }
+    .shape-1 { width: 300px; height: 300px; top: 10%; left: 5%; animation-duration: 14s; }
+    .shape-2 { width: 200px; height: 200px; top: 60%; left: 15%; animation-duration: 10s; animation-delay: -2s; }
+    .shape-3 { width: 400px; height: 400px; top: 20%; right: 5%; animation-duration: 18s; animation-delay: -5s; }
+    .shape-4 { width: 150px; height: 150px; bottom: 10%; right: 25%; animation-duration: 8s; animation-delay: -1s; }
+    .shape-5 { width: 250px; height: 250px; top: 40%; left: 40%; animation-duration: 16s; animation-delay: -7s; }
+
+    @keyframes float3d {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      33% { transform: translate(30px, -50px) rotate(120deg) scale(1.1); }
+      66% { transform: translate(-20px, 30px) rotate(240deg) scale(0.9); }
+      100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 50%;
+      padding: 100px 60px 100px 10vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(90deg, var(--bg-pudra) 60%, transparent 100%);
+    }
+    .hero-image {
+      position: relative;
+      z-index: 1;
+      width: 50%;
+      background: url('https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    }
+
+    .hero h1 {
+      font-family: var(--font-title);
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 1.1;
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+    .hero p {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      max-width: 400px;
+    }
+    
+    .hero-features {
+      margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 30px;
+    }
+    .hero-feature {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .hero-feature svg {
+      width: 24px; height: 24px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.5;
+      flex-shrink: 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    
+    .service-card:first-child {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      background: var(--bg-pudra);
+      padding: 40px;
+    }
+    .service-card:first-child .service-content { flex: 1; }
+    
+    .service-card {
+      padding: 32px;
+      border: 1px solid var(--border);
+      background: var(--bg-warm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-title);
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .service-card .price {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .gallery-item img { transition: transform 0.5s ease; width: 100%; height: 100%; }
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    .booking {
+      background: var(--bg-pudra);
+      padding: 80px 0;
+    }
+    .booking-form {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-warm);
+      padding: 48px;
+      border: 1px solid var(--border);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .input-group.full { grid-column: 1 / -1; }
+    
+    .input-group label {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+    }
+    .input-group input, .input-group select, .input-group textarea {
+      padding: 14px;
+      border: 1px solid var(--border);
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--text-main);
+      border-radius: 2px;
+    }
+    .input-group input:focus, .input-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    footer {
+      padding: 60px 0 40px;
+      background: var(--text-main);
+      color: #fff;
+      font-size: 14px;
+      text-align: center;
+    }
+    footer a { color: #b89a6a; text-decoration: underline; }
+    
+    .fixed-cta {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; }
+      .hero-content { width: 100%; padding: 80px 24px 40px; background: var(--bg-pudra); }
+      .hero-image { width: 100%; height: 400px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card:first-child { flex-direction: column; align-items: flex-start; gap: 24px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      body { padding-bottom: 80px; }
+      .fixed-cta {
+        display: block;
+        position: fixed;
+        bottom: 0; left: 0; right: 0;
+        background: rgba(252, 251, 249, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 12px 24px calc(12px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border);
+        z-index: 100;
+      }
+      .fixed-cta .btn { width: 100%; }
+      .booking-form { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-3d-bg">
+      <div class="shape-3d shape-1"></div>
+      <div class="shape-3d shape-2"></div>
+      <div class="shape-3d shape-3"></div>
+      <div class="shape-3d shape-4"></div>
+      <div class="shape-3d shape-5"></div>
+    </div>
+    <div class="hero-content">
+      <h1>Студия красоты Аурики Лазаревой в Воронеже</h1>
+      <p>Стрижки, окрашивание и уход. Работаем по записи до 20:00.</p>
+      <div>
+        <a href="#booking" class="btn">Записаться онлайн</a>
+      </div>
+      
+      <div class="hero-features">
+        <div class="hero-feature">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <span>Индивидуальный подход к каждому</span>
+        </div>
+        <div class="hero-feature">
+          <svg viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-6l6-6-1.41-1.41L11 13.17l-2.59-2.58L7 12l4 4z"/></svg>
+          <span>Качественные материалы</span>
+        </div>
+        <div class="hero-feature">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Ленинский пр-т, 156, каб. 513</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image"></div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <h2 class="section-title">Услуги и цены</h2>
+      <p class="section-subtitle">Прозрачная стоимость. Точное время визита уточнит мастер при записи.</p>
+      
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-content">
+            <h3>Цветное окрашивание</h3>
+            <div class="price">7000 ₽</div>
+            <p>Сложное окрашивание, мелирование, тонирование. Подбираем технику под структуру и желаемый результат.</p>
+          </div>
+          <a href="#booking" class="btn">Записаться</a>
+        </article>
+
+        <article class="service-card">
+          <h3>Стрижка</h3>
+          <div class="price">1000–1500 ₽</div>
+          <p>Женская и мужская стрижка, детская, горячими ножницами.</p>
+          <a href="#booking" class="btn-text">Записаться &rarr;</a>
+        </article>
+
+        <article class="service-card">
+          <h3>Тотал блонд</h3>
+          <div class="price">5000 ₽</div>
+          <p>Осветление и тонирование. Бережная работа с волосами.</p>
+          <a href="#booking" class="btn-text">Записаться &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--bg-pudra);">
+    <div class="container">
+      <h2 class="section-title">Портфолио</h2>
+      <p class="section-subtitle">Реальные работы мастеров студии.</p>
+      
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=600&q=80" alt="Работа 1"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=600&q=80" alt="Работа 2"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80" alt="Работа 3"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80" alt="Работа 4"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="booking">
+    <div class="container">
+      <h2 class="section-title">Онлайн-запись</h2>
+      <p class="section-subtitle">Оставьте заявку, и мы свяжемся с вами для подтверждения.</p>
+
+      <form class="booking-form" action="#" method="post">
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="name">Ваше имя *</label>
+            <input type="text" id="name" required placeholder="Имя">
+          </div>
+          <div class="input-group">
+            <label for="phone">Телефон *</label>
+            <input type="tel" id="phone" required placeholder="+7 (___) ___-__-__">
+          </div>
+          
+          <div class="input-group full">
+            <label for="service">Услуга</label>
+            <select id="service">
+              <option>Цветное окрашивание</option>
+              <option>Стрижка</option>
+              <option>Тотал блонд</option>
+              <option>Другое</option>
+            </select>
+          </div>
+
+          <div class="input-group full">
+            <label for="datetime">Желаемая дата и время *</label>
+            <input type="text" id="datetime" required placeholder="Например, 15 июня, после 18:00">
+          </div>
+          
+          <div class="input-group full">
+            <label for="comment">Комментарий</label>
+            <textarea id="comment" rows="3" placeholder="Пожелания, вопросы"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">Отправить заявку</button>
+        <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 16px;">Нажимая кнопку, вы соглашаетесь с <a href="#" style="text-decoration: underline;">политикой обработки данных</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Студия красоты Аурики Лазаревой</p>
+      <p>г. Воронеж, Ленинский проспект, 156, этаж 5, кабинет 513</p>
+      <p>Телефон: <a href="tel:+79515665955">+7 (951) 566-59-55</a></p>
+      <p style="margin-top: 20px; opacity: 0.6;">© 2024 Студия красоты Аурики Лазаревой. ИП [Фамилия И.О.], ИНН [Номер]</p>
+    </div>
+  </footer>
+
+  <div class="fixed-cta">
+    <a href="#booking" class="btn">Записаться онлайн</a>
+  </div>
+
+</body>
+</html>
