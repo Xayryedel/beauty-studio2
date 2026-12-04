@@ -91,32 +91,40 @@
       overflow: hidden;
     }
     
-    /* 3D-анимация на фоне */
-    .hero-3d-bg {
+    /* Снег в шапке */
+    .snow-container {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
-      z-index: 0;
       pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
     }
-    .shape-3d {
+    .snowflake {
       position: absolute;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(184,154,106,0.15), rgba(38,90,71,0.1));
-      box-shadow: inset 0 0 40px rgba(255,255,255,0.3);
-      animation: float3d 12s infinite ease-in-out alternate;
+      top: -10px;
+      color: #fff;
+      font-size: 1em;
+      opacity: 0.8;
+      animation: fall linear infinite;
+      user-select: none;
     }
-    .shape-1 { width: 300px; height: 300px; top: 10%; left: 5%; animation-duration: 14s; }
-    .shape-2 { width: 200px; height: 200px; top: 60%; left: 15%; animation-duration: 10s; animation-delay: -2s; }
-    .shape-3 { width: 400px; height: 400px; top: 20%; right: 5%; animation-duration: 18s; animation-delay: -5s; }
-    .shape-4 { width: 150px; height: 150px; bottom: 10%; right: 25%; animation-duration: 8s; animation-delay: -1s; }
-    .shape-5 { width: 250px; height: 250px; top: 40%; left: 40%; animation-duration: 16s; animation-delay: -7s; }
-
-    @keyframes float3d {
-      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
-      33% { transform: translate(30px, -50px) rotate(120deg) scale(1.1); }
-      66% { transform: translate(-20px, 30px) rotate(240deg) scale(0.9); }
-      100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
     }
+    
+    .snowflake:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; font-size: 12px; }
+    .snowflake:nth-child(2) { left: 20%; animation-duration: 12s; animation-delay: 2s; font-size: 18px; }
+    .snowflake:nth-child(3) { left: 30%; animation-duration: 10s; animation-delay: 4s; font-size: 14px; }
+    .snowflake:nth-child(4) { left: 40%; animation-duration: 14s; animation-delay: 1s; font-size: 20px; }
+    .snowflake:nth-child(5) { left: 50%; animation-duration: 9s; animation-delay: 3s; font-size: 16px; }
+    .snowflake:nth-child(6) { left: 60%; animation-duration: 11s; animation-delay: 5s; font-size: 12px; }
+    .snowflake:nth-child(7) { left: 70%; animation-duration: 13s; animation-delay: 0.5s; font-size: 18px; }
+    .snowflake:nth-child(8) { left: 80%; animation-duration: 7s; animation-delay: 2.5s; font-size: 14px; }
+    .snowflake:nth-child(9) { left: 90%; animation-duration: 15s; animation-delay: 4.5s; font-size: 22px; }
+    .snowflake:nth-child(10) { left: 15%; animation-duration: 10s; animation-delay: 6s; font-size: 16px; }
+    .snowflake:nth-child(11) { left: 45%; animation-duration: 8s; animation-delay: 7s; font-size: 12px; }
+    .snowflake:nth-child(12) { left: 75%; animation-duration: 12s; animation-delay: 3.5s; font-size: 20px; }
 
     .hero-content {
       position: relative;
@@ -315,138 +323,12 @@
 <body>
 
   <section class="hero">
-    <div class="hero-3d-bg">
-      <div class="shape-3d shape-1"></div>
-      <div class="shape-3d shape-2"></div>
-      <div class="shape-3d shape-3"></div>
-      <div class="shape-3d shape-4"></div>
-      <div class="shape-3d shape-5"></div>
-    </div>
-    <div class="hero-content">
-      <h1>Студия красоты Аурики Лазаревой в Воронеже</h1>
-      <p>Стрижки, окрашивание и уход. Работаем по записи до 20:00.</p>
-      <div>
-        <a href="#booking" class="btn">Записаться онлайн</a>
-      </div>
-      
-      <div class="hero-features">
-        <div class="hero-feature">
-          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          <span>Индивидуальный подход к каждому</span>
-        </div>
-        <div class="hero-feature">
-          <svg viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-6l6-6-1.41-1.41L11 13.17l-2.59-2.58L7 12l4 4z"/></svg>
-          <span>Качественные материалы</span>
-        </div>
-        <div class="hero-feature">
-          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>Ленинский пр-т, 156, каб. 513</span>
-        </div>
-      </div>
-    </div>
-    <div class="hero-image"></div>
-  </section>
-
-  <section class="section" id="services">
-    <div class="container">
-      <h2 class="section-title">Услуги и цены</h2>
-      <p class="section-subtitle">Прозрачная стоимость. Точное время визита уточнит мастер при записи.</p>
-      
-      <div class="services-grid">
-        <article class="service-card">
-          <div class="service-content">
-            <h3>Цветное окрашивание</h3>
-            <div class="price">7000 ₽</div>
-            <p>Сложное окрашивание, мелирование, тонирование. Подбираем технику под структуру и желаемый результат.</p>
-          </div>
-          <a href="#booking" class="btn">Записаться</a>
-        </article>
-
-        <article class="service-card">
-          <h3>Стрижка</h3>
-          <div class="price">1000–1500 ₽</div>
-          <p>Женская и мужская стрижка, детская, горячими ножницами.</p>
-          <a href="#booking" class="btn-text">Записаться &rarr;</a>
-        </article>
-
-        <article class="service-card">
-          <h3>Тотал блонд</h3>
-          <div class="price">5000 ₽</div>
-          <p>Осветление и тонирование. Бережная работа с волосами.</p>
-          <a href="#booking" class="btn-text">Записаться &rarr;</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="background: var(--bg-pudra);">
-    <div class="container">
-      <h2 class="section-title">Портфолио</h2>
-      <p class="section-subtitle">Реальные работы мастеров студии.</p>
-      
-      <div class="gallery-grid">
-        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=600&q=80" alt="Работа 1"></div>
-        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=600&q=80" alt="Работа 2"></div>
-        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80" alt="Работа 3"></div>
-        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80" alt="Работа 4"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="booking" id="booking">
-    <div class="container">
-      <h2 class="section-title">Онлайн-запись</h2>
-      <p class="section-subtitle">Оставьте заявку, и мы свяжемся с вами для подтверждения.</p>
-
-      <form class="booking-form" action="#" method="post">
-        <div class="form-grid">
-          <div class="input-group">
-            <label for="name">Ваше имя *</label>
-            <input type="text" id="name" required placeholder="Имя">
-          </div>
-          <div class="input-group">
-            <label for="phone">Телефон *</label>
-            <input type="tel" id="phone" required placeholder="+7 (___) ___-__-__">
-          </div>
-          
-          <div class="input-group full">
-            <label for="service">Услуга</label>
-            <select id="service">
-              <option>Цветное окрашивание</option>
-              <option>Стрижка</option>
-              <option>Тотал блонд</option>
-              <option>Другое</option>
-            </select>
-          </div>
-
-          <div class="input-group full">
-            <label for="datetime">Желаемая дата и время *</label>
-            <input type="text" id="datetime" required placeholder="Например, 15 июня, после 18:00">
-          </div>
-          
-          <div class="input-group full">
-            <label for="comment">Комментарий</label>
-            <textarea id="comment" rows="3" placeholder="Пожелания, вопросы"></textarea>
-          </div>
-        </div>
-        <button type="submit" class="btn" style="width: 100%;">Отправить заявку</button>
-        <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 16px;">Нажимая кнопку, вы соглашаетесь с <a href="#" style="text-decoration: underline;">политикой обработки данных</a>.</p>
-      </form>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <p>Студия красоты Аурики Лазаревой</p>
-      <p>г. Воронеж, Ленинский проспект, 156, этаж 5, кабинет 513</p>
-      <p>Телефон: <a href="tel:+79515665955">+7 (951) 566-59-55</a></p>
-      <p style="margin-top: 20px; opacity: 0.6;">© 2024 Студия красоты Аурики Лазаревой. ИП [Фамилия И.О.], ИНН [Номер]</p>
-    </div>
-  </footer>
-
-  <div class="fixed-cta">
-    <a href="#booking" class="btn">Записаться онлайн</a>
-  </div>
-
-</body>
-</html>
+    <div class="snow-container">
+      <div class="snowflake">❄</div>
+      <div class="snowflake">❅</div>
+      <div class="snowflake">❆</div>
+      <div class="snowflake">❄</div>
+      <div class="snowflake">❅</div>
+      <div class="snowflake">❆</div>
+      <div class="snowflake">❄</div>
+      <div class="snowflake">
